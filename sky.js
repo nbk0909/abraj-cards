@@ -1,23 +1,43 @@
-// يرسم القمر بطوره الآن، ويكتب وصفه، ويضعه في مكانه بين الأبراج.
+// يرسم القمر بطوره الآن، ويكتب وصفه، ويضعه هو والشمس في موضعيهما بين الأبراج.
 import { SIGNS, moonAt, phaseName, drawMoon } from './moon.js';
 
 const moon = document.getElementById('moon');
 const here = document.getElementById('here');
+const sun = document.getElementById('sun');
+const signs = document.querySelectorAll('#path li');
+const moonLabel = label('القمر', '');
+const sunLabel = label('الشمس', 'gold');
 const atlas = document.createElement('canvas');
 let ready = false;
 let drawn = null;
 
-function update() {
-  const { longitude, elongation, lit } = moonAt(new Date());
+function label(text, tone) {
+  const small = document.createElement('small');
+  small.innerHTML = `${text} <i>الآن</i>`;
+  small.className = tone;
+  return small;
+}
+
+// يضع الجرم على الموجة، ويميّز برجه، ويكتب اسمه تحته
+function place(body, longitude, mark, name) {
   const sign = Math.floor(longitude / 30);
+  body.style.setProperty('--l', longitude / 360);
+  body.style.setProperty('--m', Math.sin((longitude * Math.PI) / 180));
+  signs.forEach((item, i) => item.classList.toggle(mark, i === sign));
+  signs[sign].lastElementChild.append(name);
+  return SIGNS[sign];
+}
+
+function update() {
+  const { longitude, sunLongitude, elongation, lit } = moonAt(new Date());
+  const moonSign = place(here, longitude, 'moon-in', moonLabel);
+  place(sun, sunLongitude, 'sun-in', sunLabel);
+  sun.hidden = false;
 
   const title = document.createElement('b');
   title.textContent = 'القمر الآن';
-  const lines = [title, phaseName(elongation), document.createElement('br'), `في برج ${SIGNS[sign]}`];
+  const lines = [title, phaseName(elongation), document.createElement('br'), `في برج ${moonSign}`];
   document.getElementById('now').replaceChildren(...lines);
-  document.querySelectorAll('#path li').forEach((item, i) => item.classList.toggle('on', i === sign));
-  here.style.setProperty('--l', longitude / 360);
-  here.style.setProperty('--m', Math.sin((longitude * Math.PI) / 180));
   document.querySelector('.scene').style.setProperty('--lit', lit);
 
   if (ready && (drawn === null || Math.abs(elongation - drawn) > 0.25)) {

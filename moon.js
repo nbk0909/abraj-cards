@@ -1,4 +1,4 @@
-// القمر الآن: موضعه وطوره من سلاسل Meeus (Astronomical Algorithms، الفصلان 25 و47)،
+// القمر والشمس الآن: موضعاهما وطور القمر من سلاسل Meeus (Astronomical Algorithms، الفصلان 25 و47)،
 // ثم رسم وجهه الحقيقي بضوء الشمس من زاويتها الفعلية.
 
 const RAD = Math.PI / 180;
@@ -57,7 +57,7 @@ export function moonAt(date) {
   const elongation = wrap(lon - sun);
   const apart = Math.acos(Math.cos(lat * RAD) * Math.cos(elongation * RAD));
   const phaseAngle = Math.atan2(389 * Math.sin(apart), 1 - 389 * Math.cos(apart));
-  return { longitude: wrap(lon), elongation, lit: (1 + Math.cos(phaseAngle)) / 2 };
+  return { longitude: wrap(lon), sunLongitude: wrap(sun), elongation, lit: (1 + Math.cos(phaseAngle)) / 2 };
 }
 
 export function phaseName(elongation) {
