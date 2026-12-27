@@ -24,7 +24,7 @@ function place(body, longitude, mark, name) {
   body.style.setProperty('--l', longitude / 360);
   body.style.setProperty('--m', Math.sin((longitude * Math.PI) / 180));
   signs.forEach((item, i) => item.classList.toggle(mark, i === sign));
-  signs[sign].lastElementChild.append(name);
+  signs[sign].querySelector('span').append(name);
   return SIGNS[sign];
 }
 
