@@ -1,0 +1,15 @@
+مصادر الصفحة ورخصها
+
+البحر المتحرك: مكوّن GradientWaves من مكتبة React Bits
+  Copyright (c) 2026 David Haz. MIT + Commons Clause
+  https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
+
+سطح القمر وتضاريسه: خريطتا lunar_surface وlunar_bumpmap من مشروع globe.gl
+  Copyright (c) 2019 Vasco Asturiano. MIT License
+  https://github.com/vasturiano/globe.gl
+
+خط Cairo: SIL Open Font License 1.1
+رموز الأبراج: من خط Noto Sans Symbols، برخصة SIL Open Font License 1.1
+Preact: Copyright (c) 2015-present Jason Miller. MIT License
+
+موضع القمر وطوره: سلاسل Jean Meeus، وقورنت بجداول NASA JPL DE421
