@@ -26,6 +26,7 @@ function show(id) {
   years.forEach(item => item !== year && item.open && item.close());
   const same = shown === year;
   shown = year ?? null;
+  document.dispatchEvent(new CustomEvent('year', { detail: year?.id }));
   document.title = year ? `توقعات برج ${year.querySelector('.bar').textContent.trim()} 2027` : home;
   if (!year) return;
   mark(year);

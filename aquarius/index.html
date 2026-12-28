@@ -185,6 +185,71 @@ a,button{-webkit-tap-highlight-color:transparent}
 </section>
 
 <style>
+.join{background:var(--deep);padding-block:clamp(48px,7vw,88px)}
+.slot:empty{display:none}
+.year .slot{grid-column:1/-1;border-top:1px solid #1d4450;padding-top:44px}
+.card{display:grid;gap:22px clamp(32px,6vw,88px);margin:0}
+.card h3{margin:0 0 6px;font-size:clamp(27px,7.2vw,36px);font-weight:900;line-height:1.4;text-wrap:balance}
+.card p{margin:0;max-width:30em;color:#dbe5e0}
+.fields{display:grid;gap:18px;max-width:31em}
+.field{display:grid;gap:7px}
+.field label{font-size:17px;font-weight:800;line-height:1.5}
+.field label small{font-size:15px;font-weight:600;color:#a9c0bc}
+.box{position:relative;display:flex;align-items:center;border:1.5px solid #4f9aa0;border-radius:14px;background:#0b2c39}
+.box:focus-within{outline:3px solid var(--moon);outline-offset:3px}
+.box input,.box select{flex:1;width:100%;height:54px;padding:0 16px;border:0;border-radius:inherit;outline:0;background:none;color:var(--moon);font:700 18px/1.4 Cairo,"Geeza Pro",Tahoma,sans-serif;-webkit-appearance:none;appearance:none}
+.box select{padding-inline-end:48px;cursor:pointer}.box option{background:#0b2c39;color:var(--moon)}
+.box svg{position:absolute;inset-inline-end:16px;width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.box b{padding-left:16px;font-size:19px;font-weight:800;color:var(--gold)}.box b+input{padding-left:5px}
+.box input::placeholder{color:#8fb0ad;font-weight:600;opacity:1}
+.ok{display:grid;grid-template-columns:28px 1fr;gap:13px;align-items:start;padding-block:6px;font-size:16px;font-weight:600;line-height:1.8;color:#dbe5e0;cursor:pointer}
+.ok input{width:28px;height:28px;margin:1px 0 0;border:1.5px solid #4f9aa0;border-radius:8px;background:#0b2c39 center/76% no-repeat;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ok input:checked{border-color:var(--gold);background-color:var(--gold);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306222b' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E")}
+.box.bad{border-color:#ffb08a}.ok.bad{color:#ffc7ab}.ok.bad input{border-color:#ffb08a}
+.oops{color:#ffc7ab!important;font-weight:800}.oops:empty{display:none}
+.card .fine{margin:0;font-size:14.5px;color:#a9c0bc}
+.trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.thanks{display:none;outline:0}.sent .thanks{display:grid;gap:6px;justify-items:start}.sent .fields,.sent .say{display:none}
+.thanks b{font-size:clamp(26px,7.4vw,36px);font-weight:900;line-height:1.5;color:var(--moon)}.thanks i{font-style:normal}
+.again{padding:0;border:0;background:none;font-family:inherit;text-decoration:underline;cursor:pointer}
+@media (min-width:760px){.card{grid-template-columns:1fr 1fr}.sent.card{grid-template-columns:1fr}}
+</style>
+<section class="join" id="join" hidden>
+  <div class="wrap" id="join-home">
+    <form class="card" id="join-form" novalidate>
+      <div class="say">
+        <h3>سجّل ليصلك جديد برجك</h3>
+        <p>اترك حسابك في تيك توك، ليراسلك صاحب الحساب بجديد برجك.</p>
+      </div>
+      <div class="fields">
+        <div class="field">
+          <label for="join-sign">برجك</label>
+          <div class="box"><select id="join-sign" name="sign"><option value="">اختر برجك</option><option value="aries">الحمل</option><option value="taurus">الثور</option><option value="gemini">الجوزاء</option><option value="cancer">السرطان</option><option value="leo">الأسد</option><option value="virgo">العذراء</option><option value="libra">الميزان</option><option value="scorpio">العقرب</option><option value="sagittarius">القوس</option><option value="capricorn">الجدي</option><option value="aquarius">الدلو</option><option value="pisces">الحوت</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></div>
+        </div>
+        <div class="field">
+          <label for="join-tiktok">حسابك في تيك توك</label>
+          <div class="box" dir="ltr"><b aria-hidden="true">@</b><input id="join-tiktok" name="tiktok" type="text" maxlength="80" placeholder="username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+        </div>
+        <div class="field">
+          <label for="join-email">إيميلك <small>(اختياري)</small></label>
+          <div class="box" dir="ltr"><input id="join-email" name="email" type="email" maxlength="254" placeholder="name@example.com" autocomplete="email" autocapitalize="none" spellcheck="false"></div>
+        </div>
+        <label class="ok"><input name="consent" type="checkbox"><span>عمري 18 سنة أو أكثر، وأوافق على إرسال بياناتي إلى صاحب حساب «أنت والأبراج» ليراسلني بجديد برجي.</span></label>
+        <div class="trap" aria-hidden="true"><input name="extra" type="text" tabindex="-1" autocomplete="off"></div>
+        <p class="oops" role="alert"></p>
+        <button class="go" type="submit">تسجيل</button>
+        <p class="fine">لا تظهر بياناتك في الصفحة. ولحذفها راسل الحساب في تيك توك.</p>
+      </div>
+      <div class="thanks" tabindex="-1" role="status">
+        <b>وصل تسجيلك، شكراً لك.</b>
+        <p>الحساب <bdi dir="ltr"></bdi> مسجّل مع برج <i></i>.</p>
+        <button class="tik again" type="button">تعديل البيانات</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
 .end{background:var(--night);padding-block:clamp(48px,7vw,84px) calc(clamp(48px,7vw,84px) + env(safe-area-inset-bottom,0px))}
 .end .wrap{display:grid;gap:20px}
 .end p{font-size:clamp(21px,5.2vw,30px);font-weight:800;line-height:1.6}
@@ -322,6 +387,7 @@ body:has(.year[open]) .sea{display:none}
         </div>
         <p class="fine">المواعيد محسوبة من مواقع الكواكب الحقيقية ببيانات NASA JPL. والتوقعات اتجاه وتوقيت، والقرار لك.</p>
       </div>
+      <div class="slot"></div>
       <nav class="turn" aria-label="أبراج أخرى"><a href="/pisces" data-year="pisces">الحوت</a><a class="fwd" href="/taurus" data-year="taurus">الثور</a></nav>
     </div>
   </section>
@@ -388,6 +454,7 @@ body:has(.year[open]) .sea{display:none}
         </div>
         <p class="fine">المواعيد محسوبة من مواقع الكواكب الحقيقية ببيانات NASA JPL. والتوقعات اتجاه وتوقيت، والقرار لك.</p>
       </div>
+      <div class="slot"></div>
       <nav class="turn" aria-label="أبراج أخرى"><a href="/aries" data-year="aries">الحمل</a><a class="fwd" href="/gemini" data-year="gemini">الجوزاء</a></nav>
     </div>
   </section>
@@ -454,6 +521,7 @@ body:has(.year[open]) .sea{display:none}
         </div>
         <p class="fine">المواعيد محسوبة من مواقع الكواكب الحقيقية ببيانات NASA JPL. والتوقعات اتجاه وتوقيت، والقرار لك.</p>
       </div>
+      <div class="slot"></div>
       <nav class="turn" aria-label="أبراج أخرى"><a href="/taurus" data-year="taurus">الثور</a><a class="fwd" href="/cancer" data-year="cancer">السرطان</a></nav>
     </div>
   </section>
@@ -520,6 +588,7 @@ body:has(.year[open]) .sea{display:none}
         </div>
         <p class="fine">المواعيد محسوبة من مواقع الكواكب الحقيقية ببيانات NASA JPL. والتوقعات اتجاه وتوقيت، والقرار لك.</p>
       </div>
+      <div class="slot"></div>
       <nav class="turn" aria-label="أبراج أخرى"><a href="/gemini" data-year="gemini">الجوزاء</a><a class="fwd" href="/leo" data-year="leo">الأسد</a></nav>
     </div>
   </section>
@@ -586,6 +655,7 @@ body:has(.year[open]) .sea{display:none}
         </div>
         <p class="fine">المواعيد محسوبة من مواقع الكواكب الحقيقية ببيانات NASA JPL. والتوقعات اتجاه وتوقيت، والقرار لك.</p>
       </div>
+      <div class="slot"></div>
       <nav class="turn" aria-label="أبراج أخرى"><a href="/cancer" data-year="cancer">السرطان</a><a class="fwd" href="/virgo" data-year="virgo">العذراء</a></nav>
     </div>
   </section>
@@ -652,6 +722,7 @@ body:has(.year[open]) .sea{display:none}
         </div>
         <p class="fine">المواعيد محسوبة من مواقع الكواكب الحقيقية ببيانات NASA JPL. والتوقعات اتجاه وتوقيت، والقرار لك.</p>
       </div>
+      <div class="slot"></div>
       <nav class="turn" aria-label="أبراج أخرى"><a href="/leo" data-year="leo">الأسد</a><a class="fwd" href="/libra" data-year="libra">الميزان</a></nav>
     </div>
   </section>
@@ -718,6 +789,7 @@ body:has(.year[open]) .sea{display:none}
         </div>
         <p class="fine">المواعيد محسوبة من مواقع الكواكب الحقيقية ببيانات NASA JPL. والتوقعات اتجاه وتوقيت، والقرار لك.</p>
       </div>
+      <div class="slot"></div>
       <nav class="turn" aria-label="أبراج أخرى"><a href="/virgo" data-year="virgo">العذراء</a><a class="fwd" href="/scorpio" data-year="scorpio">العقرب</a></nav>
     </div>
   </section>
@@ -784,6 +856,7 @@ body:has(.year[open]) .sea{display:none}
         </div>
         <p class="fine">المواعيد محسوبة من مواقع الكواكب الحقيقية ببيانات NASA JPL. والتوقعات اتجاه وتوقيت، والقرار لك.</p>
       </div>
+      <div class="slot"></div>
       <nav class="turn" aria-label="أبراج أخرى"><a href="/libra" data-year="libra">الميزان</a><a class="fwd" href="/sagittarius" data-year="sagittarius">القوس</a></nav>
     </div>
   </section>
@@ -850,6 +923,7 @@ body:has(.year[open]) .sea{display:none}
         </div>
         <p class="fine">المواعيد محسوبة من مواقع الكواكب الحقيقية ببيانات NASA JPL. والتوقعات اتجاه وتوقيت، والقرار لك.</p>
       </div>
+      <div class="slot"></div>
       <nav class="turn" aria-label="أبراج أخرى"><a href="/scorpio" data-year="scorpio">العقرب</a><a class="fwd" href="/capricorn" data-year="capricorn">الجدي</a></nav>
     </div>
   </section>
@@ -916,6 +990,7 @@ body:has(.year[open]) .sea{display:none}
         </div>
         <p class="fine">المواعيد محسوبة من مواقع الكواكب الحقيقية ببيانات NASA JPL. والتوقعات اتجاه وتوقيت، والقرار لك.</p>
       </div>
+      <div class="slot"></div>
       <nav class="turn" aria-label="أبراج أخرى"><a href="/sagittarius" data-year="sagittarius">القوس</a><a class="fwd" href="/aquarius" data-year="aquarius">الدلو</a></nav>
     </div>
   </section>
@@ -982,6 +1057,7 @@ body:has(.year[open]) .sea{display:none}
         </div>
         <p class="fine">المواعيد محسوبة من مواقع الكواكب الحقيقية ببيانات NASA JPL. والتوقعات اتجاه وتوقيت، والقرار لك.</p>
       </div>
+      <div class="slot"></div>
       <nav class="turn" aria-label="أبراج أخرى"><a href="/capricorn" data-year="capricorn">الجدي</a><a class="fwd" href="/pisces" data-year="pisces">الحوت</a></nav>
     </div>
   </section>
@@ -1048,11 +1124,13 @@ body:has(.year[open]) .sea{display:none}
         </div>
         <p class="fine">المواعيد محسوبة من مواقع الكواكب الحقيقية ببيانات NASA JPL. والتوقعات اتجاه وتوقيت، والقرار لك.</p>
       </div>
+      <div class="slot"></div>
       <nav class="turn" aria-label="أبراج أخرى"><a href="/aquarius" data-year="aquarius">الدلو</a><a class="fwd" href="/aries" data-year="aries">الحمل</a></nav>
     </div>
   </section>
 </dialog>
 <script type="module" src="sky.js"></script>
+<script type="module" src="join.js"></script>
 <script type="module" src="year.js"></script>
 <script type="module" src="sea.js"></script>
 </body>
