@@ -253,11 +253,15 @@ a,button{-webkit-tap-highlight-color:transparent}
 .end{background:var(--night);padding-block:clamp(48px,7vw,84px) calc(clamp(48px,7vw,84px) + env(safe-area-inset-bottom,0px))}
 .end .wrap{display:grid;gap:20px}
 .end p{font-size:clamp(21px,5.2vw,30px);font-weight:800;line-height:1.6}
+.end .visits{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin-top:22px;padding-top:22px;border-top:1px solid #1d4450;font-size:17px;font-weight:700;color:#a9c0bc}
+.end .visits[hidden]{display:none}
+.visits b{font-size:44px;font-weight:300;line-height:1.1;color:var(--moon)}
 </style>
 <footer class="end">
   <div class="wrap">
     <p>تابع الحساب ليصلك جديد الأبراج كل يوم.</p>
     <a class="go" href="https://www.tiktok.com/@iiastii1">فتح الحساب في تيك توك</a>
+    <p class="visits" id="visits" hidden>عدد زوار الصفحة <b></b></p>
   </div>
 </footer>
 
@@ -1134,5 +1138,6 @@ body:has(.year[open]) .sea{display:none}
 <script type="module" src="join.js"></script>
 <script type="module" src="year.js"></script>
 <script type="module" src="sea.js"></script>
+<script type="module" src="visits.js"></script>
 </body>
 </html>
