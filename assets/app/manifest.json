@@ -1,0 +1,126 @@
+{
+  "_measure-CP7aqwP8.js": {
+    "file": "assets/app/measure-CP7aqwP8.js",
+    "name": "measure",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "index.html": {
+    "file": "assets/app/index-D3UQFIG2.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "dynamicImports": [
+      "src/data/signs/aquarius.json",
+      "src/data/signs/aries.json",
+      "src/data/signs/cancer.json",
+      "src/data/signs/capricorn.json",
+      "src/data/signs/gemini.json",
+      "src/data/signs/leo.json",
+      "src/data/signs/libra.json",
+      "src/data/signs/pisces.json",
+      "src/data/signs/sagittarius.json",
+      "src/data/signs/scorpio.json",
+      "src/data/signs/taurus.json",
+      "src/data/signs/virgo.json",
+      "node_modules/framer-motion/dist/es/motion/features/layout-fetched.mjs",
+      "node_modules/framer-motion/dist/es/motion/features/drag-measure.mjs"
+    ],
+    "css": [
+      "assets/app/index-DsKRIsAq.css"
+    ]
+  },
+  "node_modules/framer-motion/dist/es/motion/features/drag-measure.mjs": {
+    "file": "assets/app/drag-measure-Do1-qutH.js",
+    "name": "drag-measure",
+    "src": "node_modules/framer-motion/dist/es/motion/features/drag-measure.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_measure-CP7aqwP8.js"
+    ]
+  },
+  "node_modules/framer-motion/dist/es/motion/features/layout-fetched.mjs": {
+    "file": "assets/app/layout-fetched-RK2LVNob.js",
+    "name": "layout-fetched",
+    "src": "node_modules/framer-motion/dist/es/motion/features/layout-fetched.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_measure-CP7aqwP8.js"
+    ]
+  },
+  "src/data/signs/aquarius.json": {
+    "file": "assets/app/aquarius-Doj6n2dt.js",
+    "name": "aquarius",
+    "src": "src/data/signs/aquarius.json",
+    "isDynamicEntry": true
+  },
+  "src/data/signs/aries.json": {
+    "file": "assets/app/aries-BQsmntdt.js",
+    "name": "aries",
+    "src": "src/data/signs/aries.json",
+    "isDynamicEntry": true
+  },
+  "src/data/signs/cancer.json": {
+    "file": "assets/app/cancer-BsUirYfE.js",
+    "name": "cancer",
+    "src": "src/data/signs/cancer.json",
+    "isDynamicEntry": true
+  },
+  "src/data/signs/capricorn.json": {
+    "file": "assets/app/capricorn-tsdAcgE8.js",
+    "name": "capricorn",
+    "src": "src/data/signs/capricorn.json",
+    "isDynamicEntry": true
+  },
+  "src/data/signs/gemini.json": {
+    "file": "assets/app/gemini-BTSBwtSl.js",
+    "name": "gemini",
+    "src": "src/data/signs/gemini.json",
+    "isDynamicEntry": true
+  },
+  "src/data/signs/leo.json": {
+    "file": "assets/app/leo-D-2OcDxe.js",
+    "name": "leo",
+    "src": "src/data/signs/leo.json",
+    "isDynamicEntry": true
+  },
+  "src/data/signs/libra.json": {
+    "file": "assets/app/libra-BvPMhxIG.js",
+    "name": "libra",
+    "src": "src/data/signs/libra.json",
+    "isDynamicEntry": true
+  },
+  "src/data/signs/pisces.json": {
+    "file": "assets/app/pisces-Cd8Fnm0J.js",
+    "name": "pisces",
+    "src": "src/data/signs/pisces.json",
+    "isDynamicEntry": true
+  },
+  "src/data/signs/sagittarius.json": {
+    "file": "assets/app/sagittarius-BwIl2oem.js",
+    "name": "sagittarius",
+    "src": "src/data/signs/sagittarius.json",
+    "isDynamicEntry": true
+  },
+  "src/data/signs/scorpio.json": {
+    "file": "assets/app/scorpio-3SnvyTnt.js",
+    "name": "scorpio",
+    "src": "src/data/signs/scorpio.json",
+    "isDynamicEntry": true
+  },
+  "src/data/signs/taurus.json": {
+    "file": "assets/app/taurus-FuwioUL2.js",
+    "name": "taurus",
+    "src": "src/data/signs/taurus.json",
+    "isDynamicEntry": true
+  },
+  "src/data/signs/virgo.json": {
+    "file": "assets/app/virgo-B6Q-9E1g.js",
+    "name": "virgo",
+    "src": "src/data/signs/virgo.json",
+    "isDynamicEntry": true
+  }
+}
