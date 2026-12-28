@@ -254,8 +254,9 @@ a,button{-webkit-tap-highlight-color:transparent}
 .end .wrap{display:grid;gap:20px}
 .end p{font-size:clamp(21px,5.2vw,30px);font-weight:800;line-height:1.6}
 .end .visits{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin-top:22px;padding-top:22px;border-top:1px solid #1d4450;font-size:17px;font-weight:700;color:#a9c0bc}
-.end .visits[hidden]{display:none}
-.visits b{font-size:44px;font-weight:300;line-height:1.1;color:var(--moon)}
+html:not([data-paths]) .end .visits{display:none}
+.end .visits[hidden]{visibility:hidden}
+.visits b{min-height:1.1em;font-size:44px;font-weight:300;line-height:1.1;color:var(--moon)}
 </style>
 <footer class="end">
   <div class="wrap">
