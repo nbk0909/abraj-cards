@@ -24,7 +24,7 @@
 @font-face{font-family:Cairo;src:url(fonts/cairo-arabic-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Cairo;src:url(fonts/cairo-latin-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF,U+2010-2026}
 /* ليل، ماء عميق، ماء مضاء، ضوء القمر، ذهب الحساب، حبر */
-:root{color-scheme:dark;--night:#050f17;--deep:#08222d;--glass:#c4e6df;--moon:#f7eedb;--gold:#e3bf6a;--ink:#06222b}
+:root{color-scheme:dark;--night:#071428;--deep:#0b1d3a;--glass:#e8fbf6;--moon:#f4fbff;--gold:#ffd166;--ink:#0b1d3a;--fx1:#2ee6c5;--fx2:#8b6cff;--fx3:#ff8fd8}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--night);color:var(--moon);font:500 17px/1.8 Cairo,"Geeza Pro",Tahoma,sans-serif;overflow-x:clip}
@@ -41,18 +41,18 @@ a,button{-webkit-tap-highlight-color:transparent}
 <style>
 .hero{position:relative;isolation:isolate;overflow:hidden;min-height:max(100svh,640px);display:flex;align-items:flex-end;padding-block:env(safe-area-inset-top,0px) 4.5svh;--disc:min(67vw,41svh,400px);--sky:calc(env(safe-area-inset-top,0px) + 6.5svh)}
 .scene,.scene>*{position:absolute}
-.scene{inset:0;z-index:-1;background:linear-gradient(#040c13,#071b26 30%,#113b47 52%,#16505c 61%,#0d3a45 70%,var(--deep))}
+.scene{inset:0;z-index:-1;background:linear-gradient(#050e1f,#0a1a36 30%,#123a6b 52%,#1f5f9e 61%,#10345f 70%,var(--deep))}
 .stars{inset:0 0 auto;width:100%;height:60%;background:url(assets/stars.svg) top/cover;-webkit-mask-image:radial-gradient(ellipse 96px 78px at calc(100% - 62px) calc(var(--sky) + var(--disc)*.5),transparent 78%,#000);mask-image:radial-gradient(ellipse 96px 78px at calc(100% - 62px) calc(var(--sky) + var(--disc)*.5),transparent 78%,#000)}
 .stars circle{fill:var(--moon)}
 .stars .tw{animation:tw 5s ease-in-out infinite alternate}
 @keyframes tw{to{opacity:.12}}
 .halo,.moon{width:var(--disc);aspect-ratio:1;left:max(-26px,calc(50% - 600px));top:var(--sky)}
-.halo{--g:calc(.34*var(--lit,.5));scale:2.6;background:radial-gradient(closest-side,rgb(247 238 219/var(--g)),rgb(247 238 219/calc(var(--g)*.5)) 38%,rgb(247 238 219/calc(var(--g)*.17)) 64%,rgb(247 238 219/calc(var(--g)*.04)) 84%,transparent)}
+.halo{--g:calc(.34*var(--lit,.5));scale:2.6;background:radial-gradient(closest-side,rgb(244 251 255/var(--g)),rgb(244 251 255/calc(var(--g)*.5)) 38%,rgb(244 251 255/calc(var(--g)*.17)) 64%,rgb(244 251 255/calc(var(--g)*.04)) 84%,transparent)}
 .moon{animation:rise 2.4s cubic-bezier(.16,.8,.3,1) both}
 @keyframes rise{from{transform:translateY(34svh);opacity:.2}}
 .sea{inset:46% 0 0}
-.shade{inset:0;background:radial-gradient(ellipse 88% 13% at 62% 66%,rgb(4 20 27/.72),rgb(4 20 27/.42) 52%,transparent),radial-gradient(ellipse 46% 26% at 20% 74%,rgb(247 238 219/.13),transparent),linear-gradient(transparent 80%,rgb(8 34 45/.5) 90%,var(--deep) 98.5%)}
-.now{position:absolute;inset-inline-start:max(20px,calc(50% - 540px));top:calc(var(--sky) + var(--disc)*.5);translate:0 -50%;font-size:15px;line-height:1.7;color:#d9dfd6}
+.shade{inset:0;background:radial-gradient(ellipse 88% 13% at 62% 66%,rgb(5 14 31/.72),rgb(5 14 31/.42) 52%,transparent),radial-gradient(ellipse 46% 26% at 20% 74%,rgb(244 251 255/.13),transparent),linear-gradient(transparent 80%,rgb(11 29 58/.5) 90%,var(--deep) 98.5%)}
+.now{position:absolute;inset-inline-start:max(20px,calc(50% - 540px));top:calc(var(--sky) + var(--disc)*.5);translate:0 -50%;font-size:15px;line-height:1.7;color:#dfeefd}
 .now b{display:block;font-weight:800;color:var(--moon)}
 .name{font-size:max(70px,min(25vw,15.4svh,108px))}
 .logo{position:absolute;inset-inline-start:18px;top:calc(env(safe-area-inset-top,0px) + 20px);width:92px;height:92px}
@@ -61,9 +61,9 @@ a,button{-webkit-tap-highlight-color:transparent}
 .door{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;margin-top:18px;padding:10px 20px;border-radius:14px;max-width:470px;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:900;font-size:clamp(17px,4.9vw,21px);line-height:1.4;transition:translate .18s}
 .door svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .door:hover{translate:0 -4px}.door:active{translate:0 -1px}
-.tik{display:inline-block;line-height:48px;margin-top:6px;color:#e6e4d4;font-weight:700;font-size:16px;text-underline-offset:.42em;text-decoration-thickness:1px;text-decoration-color:rgb(247 238 219/.45)}
+.tik{display:inline-block;line-height:48px;margin-top:6px;color:#eaf4ff;font-weight:700;font-size:16px;text-underline-offset:.42em;text-decoration-thickness:1px;text-decoration-color:rgb(244 251 255/.45)}
 .tik:hover{text-decoration-color:currentColor}
-@media (min-width:620px){.name{position:relative;font-size:132px}.logo{inset-inline-start:1.84em;top:.2em;width:.86em;height:.86em}.hero{--disc:min(35vw,50svh,440px);--sky:6svh}.hero{--moon-x:max(5vw,calc(50% - 550px))}.halo,.moon{left:var(--moon-x)}.now{inset-inline-start:auto;left:calc(var(--moon-x) + var(--disc) + 24px);top:calc(var(--sky) + var(--disc)*.36)}.stars{-webkit-mask-image:radial-gradient(ellipse 96px 74px at calc(var(--moon-x) + var(--disc) + 68px) calc(var(--sky) + var(--disc)*.36),transparent 78%,#000);mask-image:radial-gradient(ellipse 96px 74px at calc(var(--moon-x) + var(--disc) + 68px) calc(var(--sky) + var(--disc)*.36),transparent 78%,#000)}.shade{background:radial-gradient(ellipse 46% 15% at 72% 70%,rgb(4 20 27/.7),rgb(4 20 27/.38) 54%,transparent),radial-gradient(ellipse 30% 26% at 24% 72%,rgb(247 238 219/.14),transparent),linear-gradient(transparent 80%,rgb(8 34 45/.5) 90%,var(--deep) 98.5%)}}
+@media (min-width:620px){.name{position:relative;font-size:132px}.logo{inset-inline-start:1.84em;top:.2em;width:.86em;height:.86em}.hero{--disc:min(35vw,50svh,440px);--sky:6svh}.hero{--moon-x:max(5vw,calc(50% - 550px))}.halo,.moon{left:var(--moon-x)}.now{inset-inline-start:auto;left:calc(var(--moon-x) + var(--disc) + 24px);top:calc(var(--sky) + var(--disc)*.36)}.stars{-webkit-mask-image:radial-gradient(ellipse 96px 74px at calc(var(--moon-x) + var(--disc) + 68px) calc(var(--sky) + var(--disc)*.36),transparent 78%,#000);mask-image:radial-gradient(ellipse 96px 74px at calc(var(--moon-x) + var(--disc) + 68px) calc(var(--sky) + var(--disc)*.36),transparent 78%,#000)}.shade{background:radial-gradient(ellipse 46% 15% at 72% 70%,rgb(5 14 31/.7),rgb(5 14 31/.38) 54%,transparent),radial-gradient(ellipse 30% 26% at 24% 72%,rgb(244 251 255/.14),transparent),linear-gradient(transparent 80%,rgb(11 29 58/.5) 90%,var(--deep) 98.5%)}}
 @media (min-width:1080px){.name{font-size:clamp(132px,23svh,176px)}}
 </style>
 <header class="hero">
@@ -78,7 +78,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   <div class="wrap">
     <div class="name">
       <img class="logo" src="assets/logo.webp" width="440" height="440" alt="شعار أنت والأبراج">
-      <h1>أنت<br>والأبراج</h1>
+      <h1 data-gt>أنت<br>والأبراج</h1>
     </div>
     <p class="lead">رسالة السماء لك كل يوم.</p>
     <a class="door" href="#signs">توقعات 2027 لبرجك <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
@@ -90,15 +90,15 @@ a,button{-webkit-tap-highlight-color:transparent}
 .abraj{background:var(--deep);padding-block:clamp(56px,9vw,104px) clamp(72px,10vw,120px)}
 .abraj .wrap{display:grid;gap:18px clamp(32px,6vw,88px)}
 .text,.fact{display:grid;gap:18px}
-.abraj p{max-width:33em;color:#d3dfdb}
+.abraj p{max-width:33em;color:#d9eaf9}
 .go{display:inline-flex;align-items:center;min-height:54px;padding:8px 26px;border:0;border-radius:14px;background:var(--gold);color:var(--ink);font:800 17px/1.4 Cairo,"Geeza Pro",Tahoma,sans-serif;text-decoration:none;cursor:pointer;justify-self:start;transition:translate .18s}
 .go:hover{translate:-4px 0}
 .path{position:relative;height:612px;margin-top:26px;--a:62px;--mid:38%}
-.path svg.line{position:absolute;overflow:visible;fill:none;stroke:#4f9aa0;stroke-width:2}
+.path svg.line{position:absolute;overflow:visible;fill:none;stroke:#2ee6c5;stroke-width:2}
 .body{pointer-events:none}
 .path .v{top:0;height:100%;width:calc(var(--a)*2);right:calc(var(--mid) - var(--a))}.path .h{display:none}
 .path ol{list-style:none}
-.path li{position:absolute;top:calc((var(--i) + .5)/12*100%);right:calc(var(--mid) + var(--a)*var(--s) + 31px);translate:0 -50%;font-size:18px;font-weight:700;color:#cfe0dc;line-height:1.3}
+.path li{position:absolute;top:calc((var(--i) + .5)/12*100%);right:calc(var(--mid) + var(--a)*var(--s) + 31px);translate:0 -50%;font-size:18px;font-weight:700;color:#e3f2ff;line-height:1.3}
 .path a{display:flex;align-items:center;gap:9px;min-height:46px;padding-inline:4px 0;color:inherit;text-decoration:none;border-radius:10px;transition:translate .18s}
 .path a::after{content:"";width:7px;height:7px;margin-inline-start:2px;border:solid currentColor;border-width:0 0 2px 2px;rotate:45deg;opacity:.6}
 .path a:hover{translate:-4px 0;color:var(--moon)}.path a:active{translate:-6px 0}
@@ -113,8 +113,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media (min-width:760px) and (max-width:899px){.path small i{display:none}.path li{font-size:15px}.abraj h2{font-size:40px}}
 .body{position:absolute;top:calc(var(--l,0)*100%);right:calc(var(--mid) + var(--a)*var(--m,0));translate:50% -50%;width:38px;height:38px}
 .body>*{display:block;width:100%;height:100%;border-radius:50%}
-.body canvas{box-shadow:0 0 0 5px var(--deep),0 0 34px 6px rgb(247 238 219/.32)}
-.body i{background:radial-gradient(closest-side,#fffaf0,#fbe6a6 46%,#eec766 78%,#cf9f43);box-shadow:0 0 36px 9px rgb(227 191 106/.42)}
+.body canvas{box-shadow:0 0 0 5px var(--deep),0 0 34px 6px rgb(244 251 255/.32)}
+.body i{background:radial-gradient(closest-side,#fffaf0,#ffe8a8 46%,#ffd166 78%,#f4a259);box-shadow:0 0 36px 9px rgb(255 209 102/.42)}
 .abraj .note{font-size:15px}
 @media (min-width:760px){
   .abraj .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
@@ -187,27 +187,27 @@ a,button{-webkit-tap-highlight-color:transparent}
 <style>
 .join{background:var(--deep);padding-block:clamp(48px,7vw,88px)}
 .slot:empty{display:none}
-.year .slot{grid-column:1/-1;border-top:1px solid #1d4450;padding-top:44px}
+.year .slot{grid-column:1/-1;border-top:1px solid #24467a;padding-top:44px}
 .card{display:grid;gap:22px clamp(32px,6vw,88px);margin:0}
 .card h3{margin:0 0 6px;font-size:clamp(27px,7.2vw,36px);font-weight:900;line-height:1.4;text-wrap:balance}
-.card p{margin:0;max-width:30em;color:#dbe5e0}
+.card p{margin:0;max-width:30em;color:#e3f2ff}
 .fields{display:grid;gap:18px;max-width:31em}
 .field{display:grid;gap:7px}
 .field label{font-size:17px;font-weight:800;line-height:1.5}
-.field label small{font-size:15px;font-weight:600;color:#a9c0bc}
-.box{position:relative;display:flex;align-items:center;border:1.5px solid #4f9aa0;border-radius:14px;background:#0b2c39}
+.field label small{font-size:15px;font-weight:600;color:#9fc2e0}
+.box{position:relative;display:flex;align-items:center;border:1.5px solid #2ee6c5;border-radius:14px;background:#0e2547}
 .box:focus-within{outline:3px solid var(--moon);outline-offset:3px}
 .box input,.box select{flex:1;width:100%;height:54px;padding:0 16px;border:0;border-radius:inherit;outline:0;background:none;color:var(--moon);font:700 18px/1.4 Cairo,"Geeza Pro",Tahoma,sans-serif;-webkit-appearance:none;appearance:none}
-.box select{padding-inline-end:48px;cursor:pointer}.box option{background:#0b2c39;color:var(--moon)}
+.box select{padding-inline-end:48px;cursor:pointer}.box option{background:#0e2547;color:var(--moon)}
 .box svg{position:absolute;inset-inline-end:16px;width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .box b{padding-left:16px;font-size:19px;font-weight:800;color:var(--gold)}.box b+input{padding-left:5px}
-.box input::placeholder{color:#8fb0ad;font-weight:600;opacity:1}
-.ok{display:grid;grid-template-columns:28px 1fr;gap:13px;align-items:start;padding-block:6px;font-size:16px;font-weight:600;line-height:1.8;color:#dbe5e0;cursor:pointer}
-.ok input{width:28px;height:28px;margin:1px 0 0;border:1.5px solid #4f9aa0;border-radius:8px;background:#0b2c39 center/76% no-repeat;-webkit-appearance:none;appearance:none;cursor:pointer}
+.box input::placeholder{color:#8fb3d6;font-weight:600;opacity:1}
+.ok{display:grid;grid-template-columns:28px 1fr;gap:13px;align-items:start;padding-block:6px;font-size:16px;font-weight:600;line-height:1.8;color:#e3f2ff;cursor:pointer}
+.ok input{width:28px;height:28px;margin:1px 0 0;border:1.5px solid #2ee6c5;border-radius:8px;background:#0e2547 center/76% no-repeat;-webkit-appearance:none;appearance:none;cursor:pointer}
 .ok input:checked{border-color:var(--gold);background-color:var(--gold);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306222b' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E")}
 .box.bad{border-color:#ffb08a}.ok.bad{color:#ffc7ab}.ok.bad input{border-color:#ffb08a}
 .oops{color:#ffc7ab!important;font-weight:800}.oops:empty{display:none}
-.card .fine{margin:0;font-size:14.5px;color:#a9c0bc}
+.card .fine{margin:0;font-size:14.5px;color:#9fc2e0}
 .trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .thanks{display:none;outline:0}.sent .thanks{display:grid;gap:6px;justify-items:start}.sent .fields,.sent .say{display:none}
 .thanks b{font-size:clamp(26px,7.4vw,36px);font-weight:900;line-height:1.5;color:var(--moon)}.thanks i{font-style:normal}
@@ -253,7 +253,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .end{background:var(--night);padding-block:clamp(48px,7vw,84px) calc(clamp(48px,7vw,84px) + env(safe-area-inset-bottom,0px))}
 .end .wrap{display:grid;gap:20px}
 .end p{font-size:clamp(21px,5.2vw,30px);font-weight:800;line-height:1.6}
-.end .visits{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin-top:22px;padding-top:22px;border-top:1px solid #1d4450;font-size:17px;font-weight:700;color:#a9c0bc}
+.end .visits{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin-top:22px;padding-top:22px;border-top:1px solid #24467a;font-size:17px;font-weight:700;color:#9fc2e0}
 html:not([data-paths]) .end .visits{display:none}
 .end .visits[hidden]{visibility:hidden}
 .visits b{min-height:1.1em;font-size:44px;font-weight:300;line-height:1.1;color:var(--moon)}
@@ -275,12 +275,12 @@ body:has(.year[open]){overflow:hidden}
 body:has(.year[open]) .sea{display:none}
 .year h2,.year h3,.year p,.year ol{margin:0}
 .bar{--h:calc(env(safe-area-inset-top,0px) + 56px);position:sticky;top:0;z-index:2;height:var(--h);margin-bottom:calc(var(--h)*-1);padding-top:env(safe-area-inset-top,0px);padding-inline:max(20px,calc(50% - 540px)) max(8px,calc(50% - 552px));display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;transition:background-color .2s}
-.bar.solid{background-color:#040c13}
+.bar.solid{background-color:#050e1f}
 .bar svg{width:26px;height:26px;fill:var(--gold);flex:none}
 .shut{margin-inline-start:auto;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
 .shut svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;display:block;margin:auto}
-.top{position:relative;isolation:isolate;overflow:hidden;background:url(assets/stars.svg) center -40px/auto 520px,linear-gradient(#040c13,#071b26 55%,var(--deep));padding-block:calc(env(safe-area-inset-top,0px) + 56px + min(53vw,250px)) 48px;--y:calc(env(safe-area-inset-top,0px) + 56px)}
-.what{position:absolute;inset-inline-start:max(20px,calc(50% - 540px));top:calc(var(--y) + min(13vw,62px));max-width:11em;font-size:16px;line-height:1.7;color:#d9dfd6}
+.top{position:relative;isolation:isolate;overflow:hidden;background:url(assets/stars.svg) center -40px/auto 520px,linear-gradient(#050e1f,#0a1a36 55%,var(--deep));padding-block:calc(env(safe-area-inset-top,0px) + 56px + min(53vw,250px)) 48px;--y:calc(env(safe-area-inset-top,0px) + 56px)}
+.what{position:absolute;inset-inline-start:max(20px,calc(50% - 540px));top:calc(var(--y) + min(13vw,62px));max-width:11em;font-size:16px;line-height:1.7;color:#dfeefd}
 .what b{display:block;font-weight:800;color:var(--moon)}
 .orb{position:absolute;z-index:-1;height:auto;width:min(60vw,290px);left:max(-13vw,-60px);top:var(--y);pointer-events:none}
 .orb.saturn{width:min(118vw,560px);left:max(-44vw,-210px);top:calc(var(--y) + max(-30vw,-142px))}
@@ -298,23 +298,23 @@ body:has(.year[open]) .sea{display:none}
 .rest .wrap{display:grid;gap:54px clamp(32px,6vw,88px);align-items:start}
 .rest h3{font-size:clamp(27px,7.2vw,36px);font-weight:900;line-height:1.4;margin-bottom:18px}
 .days{list-style:none;position:relative;display:grid;gap:24px;padding-inline-start:28px}
-.days li:not(:last-child)::after{content:"";position:absolute;inset-block:25px -32px;inset-inline-start:-22px;width:2px;background:#4f9aa0}
-.days li{position:relative;max-width:32em;line-height:1.8;color:#dbe5e0}
-.days li::before{content:"";position:absolute;inset-inline-start:-28px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--deep);border:2px solid #4f9aa0}
+.days li:not(:last-child)::after{content:"";position:absolute;inset-block:25px -32px;inset-inline-start:-22px;width:2px;background:#2ee6c5}
+.days li{position:relative;max-width:32em;line-height:1.8;color:#e3f2ff}
+.days li::before{content:"";position:absolute;inset-inline-start:-28px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--deep);border:2px solid #2ee6c5}
 .days time{display:block;font-size:20px;font-weight:900;color:var(--moon);line-height:1.6}
 .days .past{opacity:.6}
-.days .next::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 20px 5px rgb(227 191 106/.42)}
+.days .next::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 20px 5px rgb(255 209 102/.42)}
 .days .next time{color:var(--gold)}
 .days .next time::after{content:"الموعد القادم";margin-inline-start:10px;font-size:14px;font-weight:700}
 .word{font-size:clamp(26px,7.4vw,38px);font-weight:900;line-height:1.55;text-wrap:balance}
-.rest .deed{margin-top:12px;max-width:30em;font-size:18px;line-height:1.85;color:#dbe5e0}
+.rest .deed{margin-top:12px;max-width:30em;font-size:18px;line-height:1.85;color:#e3f2ff}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:30px}
 .share{display:none}
 [data-paths] .share{display:inline-flex}
 .acts .tik{margin:0}
 .acts+.fine{margin-top:26px}
-.fine{max-width:36em;font-size:14.5px;line-height:1.8;color:#a9c0bc}
-.turn{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;border-top:1px solid #1d4450;padding-top:14px}
+.fine{max-width:36em;font-size:14.5px;line-height:1.8;color:#9fc2e0}
+.turn{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;border-top:1px solid #24467a;padding-top:14px}
 .turn a{display:flex;align-items:center;gap:12px;min-height:52px;color:inherit;text-decoration:none;font-size:19px;font-weight:800}
 .turn a::before,.turn .fwd::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg;opacity:.7}
 .turn .fwd::before{display:none}.turn .fwd::after{border-width:0 0 2px 2px}
@@ -330,27 +330,37 @@ body:has(.year[open]) .sea{display:none}
   .top h2{font-size:clamp(116px,12vw,150px)}
   .areas .wrap,.rest .wrap{grid-template-columns:1fr 1fr}
 }
-.sky27{background:linear-gradient(#071a23,var(--deep) 40%);padding-block:clamp(44px,6vw,76px) clamp(20px,3vw,36px)}
+.sky27{background:linear-gradient(#0a1832,var(--deep) 40%);padding-block:clamp(44px,6vw,76px) clamp(20px,3vw,36px)}
 .sky27 .wrap{display:grid;gap:48px clamp(32px,6vw,88px);align-items:start}
 .sky27 h3{font-size:clamp(27px,7.2vw,36px);font-weight:900;line-height:1.4;margin:0 0 6px}
-.sky27 .intro{margin:0 0 20px;max-width:34em;font-size:16px;line-height:1.85;color:#a9c0bc}
+.sky27 .intro{margin:0 0 20px;max-width:34em;font-size:16px;line-height:1.85;color:#9fc2e0}
 .sky27 ul{list-style:none;margin:0;padding:0}
 .planets ul{display:grid;gap:12px}
-.planets li{padding:14px 16px;border:1px solid #1d4450;border-radius:14px;background:rgb(255 255 255/.03);font-size:16.5px;line-height:1.8;color:#dbe5e0}
+.planets li{padding:14px 16px;border:1px solid #24467a;border-radius:14px;background:rgb(255 255 255/.03);font-size:16.5px;line-height:1.8;color:#e3f2ff}
 .planets b{font-size:20px;font-weight:900;color:var(--gold)}
-.planets .g{margin-inline-start:8px;font-size:14.5px;font-weight:700;color:#a9c0bc}
+.planets .g{margin-inline-start:8px;font-size:14.5px;font-weight:700;color:#9fc2e0}
 .planets .w{display:block;font-weight:800;color:var(--moon)}
 .months{display:grid;gap:14px}
 .months h3,.months .intro{grid-column:1/-1}
-.month{padding:16px 18px 6px;border-radius:16px;background:rgb(255 255 255/.035);border:1px solid #1d4450}
+.month{padding:16px 18px 6px;border-radius:16px;background:rgb(255 255 255/.035);border:1px solid #24467a}
 .month h4{margin:0 0 8px;font-size:22px;font-weight:900;color:var(--gold);line-height:1.4}
-.month li{position:relative;padding-inline-start:18px;margin-bottom:12px;font-size:16.5px;line-height:1.85;color:#dbe5e0}
-.month li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:7px;height:7px;border-radius:50%;background:#4f9aa0}
+.month li{position:relative;padding-inline-start:18px;margin-bottom:12px;font-size:16.5px;line-height:1.85;color:#e3f2ff}
+.month li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:7px;height:7px;border-radius:50%;background:#2ee6c5}
 .month time{display:block;font-size:17px;font-weight:900;color:var(--moon);line-height:1.6}
 @media (min-width:760px){
   .planets ul{grid-template-columns:repeat(3,minmax(0,1fr))}
   .months{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+[data-gt] .gt{background-image:var(--gt,linear-gradient(90deg,var(--fx1),var(--fx2),var(--fx3)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.spot{position:relative;isolation:isolate}
+.spot::before{content:"";position:absolute;inset:-6px;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(circle 230px at var(--sx,50%) var(--sy,50%),color-mix(in srgb,var(--fx1) 24%,transparent),color-mix(in srgb,var(--fx2) 10%,transparent) 45%,transparent 72%)}
+.month.spot::after,.planets li.spot::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(circle 150px at var(--sx,50%) var(--sy,50%),var(--fx1),transparent 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.month,.planets li{overflow:hidden}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.starb{position:relative;isolation:isolate}
+.starb::after{content:"";position:absolute;inset:-3px;border-radius:inherit;padding:3px;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 62%,var(--fx3) 78%,#fff 84%,var(--fx1) 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:starb 4.5s linear infinite}
+@keyframes starb{to{--ang:360deg}}
+@media (prefers-reduced-motion:reduce){.starb::after{animation:none}}
 </style>
 <dialog open class="year" id="aries" aria-labelledby="aries-name">
   <div class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.07 21.63V8.67Q11.07 6.43 9.99 5.21Q8.92 3.99 6.98 3.99Q5.81 3.99 4.88 4.56Q3.95 5.13 3.42 6.1Q2.89 7.07 2.89 8.32Q2.89 9.46 3.39 10.37Q3.9 11.27 4.76 11.8Q5.62 12.33 6.69 12.33V13.93Q5.04 13.93 3.75 13.21Q2.46 12.49 1.73 11.23Q1 9.97 1 8.32Q1 6.54 1.74 5.21Q2.49 3.88 3.84 3.13Q5.2 2.37 6.98 2.37Q8.94 2.37 10.17 3.25Q11.39 4.12 12 6.04Q12.61 4.12 13.85 3.25Q15.08 2.37 17.02 2.37Q18.8 2.37 20.14 3.13Q21.49 3.88 22.24 5.21Q23 6.54 23 8.32Q23 9.97 22.27 11.23Q21.54 12.49 20.26 13.21Q18.99 13.93 17.31 13.93V12.33Q18.4 12.33 19.27 11.8Q20.13 11.27 20.62 10.37Q21.11 9.46 21.11 8.32Q21.11 7.07 20.58 6.09Q20.05 5.11 19.13 4.55Q18.22 3.99 17.02 3.99Q15.08 3.99 14.01 5.22Q12.93 6.46 12.93 8.67V21.63Z"/></svg>الحمل<button class="shut" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -359,7 +369,7 @@ body:has(.year[open]) .sea{display:none}
     <p class="what"><b>حدث سنتك الأكبر</b>زحل في برجك<br>طوال 2027</p>
     <div class="wrap">
       <h2 id="aries-name" tabindex="-1">الحمل <span>2027</span></h2>
-      <p class="title">سنة النضج وبناء الذات</p>
+      <p class="title" data-gt>سنة النضج وبناء الذات</p>
       <p class="lead27">تكبر مسؤولياتك هذه السنة، وتتضح صورتك أمام الناس. زحل، كوكب الالتزام، يقيم في برجك طوال 2027، وما تبنيه معه ببطء يبقى معك طويلاً.</p>
     </div>
   </header>
@@ -506,7 +516,7 @@ body:has(.year[open]) .sea{display:none}
     <p class="what"><b>حدث سنتك الأكبر</b>المشتري يدخل العذراء<br>في 26 يوليو</p>
     <div class="wrap">
       <h2 id="taurus-name" tabindex="-1">الثور <span>2027</span></h2>
-      <p class="title">سنة عودة الشغف والإبداع</p>
+      <p class="title" data-gt>سنة عودة الشغف والإبداع</p>
       <p class="lead27">يتسع قلبك في النصف الثاني من السنة لهواية أو لمشروع تحبّه. في 26 يوليو يدخل المشتري، كوكب التوسّع، منطقة الحب والإبداع والمتعة في حياتك، ويرافقك فيها إلى آخر السنة.</p>
     </div>
   </header>
@@ -653,7 +663,7 @@ body:has(.year[open]) .sea{display:none}
     <p class="what"><b>حدث سنتك الأكبر</b>أورانوس في برجك<br>طوال 2027</p>
     <div class="wrap">
       <h2 id="gemini-name" tabindex="-1">الجوزاء <span>2027</span></h2>
-      <p class="title">سنة التحرّر وإعادة اختراع نفسك</p>
+      <p class="title" data-gt>سنة التحرّر وإعادة اختراع نفسك</p>
       <p class="lead27">تتغيّر طريقة ظهورك وتفكيرك بسرعة يلاحظها من حولك. أورانوس، كوكب المفاجآت، يقيم في برجك طوال السنة، ويمشي إلى الأمام من 8 فبراير، فيتحرك ما كان مؤجلاً.</p>
     </div>
   </header>
@@ -800,7 +810,7 @@ body:has(.year[open]) .sea{display:none}
     <p class="what"><b>حدث سنتك الأكبر</b>المشتري في الأسد<br>حتى 26 يوليو</p>
     <div class="wrap">
       <h2 id="cancer-name" tabindex="-1">السرطان <span>2027</span></h2>
-      <p class="title">سنة ترتيب الموارد وتثبيت القيمة</p>
+      <p class="title" data-gt>سنة ترتيب الموارد وتثبيت القيمة</p>
       <p class="lead27">تعرف قيمة جهدك، وتعيد ترتيب مواردك على أساس أوضح. المشتري، كوكب التوسّع، في منطقة دخلك حتى 26 يوليو.</p>
     </div>
   </header>
@@ -947,7 +957,7 @@ body:has(.year[open]) .sea{display:none}
     <p class="what"><b>حدث سنتك الأكبر</b>كسوف كلي في برجك<br>في 2 أغسطس</p>
     <div class="wrap">
       <h2 id="leo-name" tabindex="-1">الأسد <span>2027</span></h2>
-      <p class="title">سنة الولادة الجديدة</p>
+      <p class="title" data-gt>سنة الولادة الجديدة</p>
       <p class="lead27">صورتك وطريقك يُكتبان من جديد في النصف الثاني من السنة. في 2 أغسطس يقع كسوف كلي للشمس في برجك، عند الدرجة 9 من برج الأسد، وهو باب بداية كبرى.</p>
     </div>
   </header>
@@ -1094,7 +1104,7 @@ body:has(.year[open]) .sea{display:none}
     <p class="what"><b>حدث سنتك الأكبر</b>المشتري يدخل برجك<br>في 26 يوليو</p>
     <div class="wrap">
       <h2 id="virgo-name" tabindex="-1">العذراء <span>2027</span></h2>
-      <p class="title">سنة الأبواب المفتوحة</p>
+      <p class="title" data-gt>سنة الأبواب المفتوحة</p>
       <p class="lead27">تكثر فرصك ويزداد حضورك بعد منتصف السنة. المشتري، كوكب التوسّع، يزور برجك لأول مرة منذ نحو اثنتي عشرة سنة: يدخله في 26 يوليو ويبقى معك إلى صيف 2028.</p>
     </div>
   </header>
@@ -1241,7 +1251,7 @@ body:has(.year[open]) .sea{display:none}
     <p class="what"><b>حدث سنتك الأكبر</b>زحل في الحمل<br>طوال 2027</p>
     <div class="wrap">
       <h2 id="libra-name" tabindex="-1">الميزان <span>2027</span></h2>
-      <p class="title">سنة الشراكات الناضجة</p>
+      <p class="title" data-gt>سنة الشراكات الناضجة</p>
       <p class="lead27">تُختبر علاقاتك واتفاقاتك، ويبقى منها ما بُني على الصدق والوضوح. زحل، كوكب الالتزام، في منطقة الشريك والعقود طوال السنة.</p>
     </div>
   </header>
@@ -1388,7 +1398,7 @@ body:has(.year[open]) .sea{display:none}
     <p class="what"><b>حدث سنتك الأكبر</b>بلوتو في الدلو<br>طوال 2027</p>
     <div class="wrap">
       <h2 id="scorpio-name" tabindex="-1">العقرب <span>2027</span></h2>
-      <p class="title">سنة إعادة بناء الجذور</p>
+      <p class="title" data-gt>سنة إعادة بناء الجذور</p>
       <p class="lead27">تتغيّر علاقتك بالبيت والأصل من الأعماق. بلوتو، كوكب التحوّل العميق، في منطقة بيتك وعائلتك طوال السنة.</p>
     </div>
   </header>
@@ -1535,7 +1545,7 @@ body:has(.year[open]) .sea{display:none}
     <p class="what"><b>حدث سنتك الأكبر</b>المشتري يدخل العذراء<br>في 26 يوليو</p>
     <div class="wrap">
       <h2 id="sagittarius-name" tabindex="-1">القوس <span>2027</span></h2>
-      <p class="title">سنة الآفاق المفتوحة</p>
+      <p class="title" data-gt>سنة الآفاق المفتوحة</p>
       <p class="lead27">يتسع أفقك بالسفر والتعلّم في النصف الأول من السنة، ثم تتسع مكانتك في العمل. المشتري، كوكب التوسّع وحاكم برجك، ينتقل من المنطقة الأولى إلى الثانية في 26 يوليو.</p>
     </div>
   </header>
@@ -1682,7 +1692,7 @@ body:has(.year[open]) .sea{display:none}
     <p class="what"><b>حدث سنتك الأكبر</b>زحل في الحمل<br>طوال 2027</p>
     <div class="wrap">
       <h2 id="capricorn-name" tabindex="-1">الجدي <span>2027</span></h2>
-      <p class="title">سنة الحصاد وترتيب البيت</p>
+      <p class="title" data-gt>سنة الحصاد وترتيب البيت</p>
       <p class="lead27">البيت والعائلة أساس بنائك هذه السنة. زحل، كوكب الالتزام وحاكم برجك، في منطقة بيتك طوال 2027، فما ترتبه في الداخل يظهر أثره في الخارج.</p>
     </div>
   </header>
@@ -1829,7 +1839,7 @@ body:has(.year[open]) .sea{display:none}
     <p class="what"><b>حدث سنتك الأكبر</b>كسوف حلقي في برجك<br>في 6 فبراير</p>
     <div class="wrap">
       <h2 id="aquarius-name" tabindex="-1">الدلو <span>2027</span></h2>
-      <p class="title">سنة القدر والاتجاه الجديد</p>
+      <p class="title" data-gt>سنة القدر والاتجاه الجديد</p>
       <p class="lead27">يبدأ في 6 فبراير فصل جديد من حياتك، مع كسوف حلقي للشمس في برجك، عند الدرجة 17 من برج الدلو. والعقدة الشمالية، نقطة القدر، في برجك كل السنة، فما تختاره الآن يرسم اتجاهك.</p>
     </div>
   </header>
@@ -1976,7 +1986,7 @@ body:has(.year[open]) .sea{display:none}
     <p class="what"><b>حدث سنتك الأكبر</b>نبتون في الحمل<br>طوال 2027</p>
     <div class="wrap">
       <h2 id="pisces-name" tabindex="-1">الحوت <span>2027</span></h2>
-      <p class="title">سنة استعادة البوصلة</p>
+      <p class="title" data-gt>سنة استعادة البوصلة</p>
       <p class="lead27">تتغيّر علاقتك بالمال وبقيمتك الذاتية بهدوء. نبتون، كوكب الإلهام وحاكم برجك، في منطقة دخلك طوال السنة.</p>
     </div>
   </header>
@@ -2119,6 +2129,7 @@ body:has(.year[open]) .sea{display:none}
 <script type="module" src="sky.js"></script>
 <script type="module" src="join.js"></script>
 <script type="module" src="year.js"></script>
+<script type="module" src="fx27.js"></script>
 <script type="module" src="sea.js"></script>
 <script type="module" src="visits.js"></script>
 </body>

@@ -3,8 +3,8 @@ import { createElement, createRoot } from './vendor/react.js';
 import GradientWaves from './components/GradientWaves.js';
 
 const look = {
-  horizonColor: '#16505c',
-  waveColor: '#0d5a66',
+  horizonColor: '#1f5f9e',
+  waveColor: '#1e6fb8',
   crestColor: '#f7eedb',
   lightAngle: 0,
   sheen: 0.95,
